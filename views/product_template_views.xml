@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_product_template_form_inherit_abc" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.abc</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_only_form_view"/>
+        <field name="arch" type="xml">
+            <!-- Bloque de Clasificación ABC, botón de recálculo y Control Aduanero dentro de la pestaña Inventario -->
+            <xpath expr="//page[@name='inventory']" position="inside">
+                <group string="Control Logístico ABC y Costos de Importación">
+                    <group>
+                        <field name="abc_classification"
+                               decoration-danger="abc_classification == 'a'"
+                               decoration-warning="abc_classification == 'b'"
+                               decoration-info="abc_classification == 'c'"/>
+                        <field name="abc_last_qty_out"/>
+                        <div>
+                            <button name="action_recompute_abc_single"
+                                    string="Recalcular Clasificación ABC"
+                                    type="object"
+                                    class="btn-secondary mt-2"/>
+                        </div>
+                    </group>
+                    <group>
+                        <field name="landed_cost_alert_threshold"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
