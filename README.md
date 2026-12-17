@@ -1,4 +1,5 @@
 # Clasificación ABC de Inventario y Alertas de Costos en Destino (Odoo 19)
+## Prácticas Odoo 19
 
 Módulo personalizado desarrollado para **Odoo 19** Para generar Clasificación ABC automática y alertas de variación de costos aduaneros en destino.
 
